@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In / Sign Up - dmless</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api.js"></script>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <h1 class="logo-center">dmless</h1>
+            
+            <!-- Sign Up Form -->
+            <div id="signup-form" class="auth-form visible">
+                <h2>Create Your Account</h2>
+                <p class="form-subtitle">Join thousands of recruiters hiring smarter</p>
+                
+                <form>
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" placeholder="Enter Your Full Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-company">Company Name</label>
+                        <input type="text" id="signup-company" placeholder="Your Company" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" placeholder="********" required>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the Terms & Conditions</label>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary btn-full" onclick="handleSignup()">Create Account</button>
+                </form>
+                
+                <p class="form-footer">Already have an account? <a href="#" onclick="toggleForms()">Sign In</a></p>
+            </div>
+            
+            <!-- Sign In Form -->
+            <div id="signin-form" class="auth-form">
+                <h2>Welcome Back</h2>
+                <p class="form-subtitle">Sign in to your recruiter dashboard</p>
+                
+                <form>
+                    <div class="form-group">
+                        <label for="signin-email">Email Address</label>
+                        <input type="email" id="signin-email" placeholder="your@email.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signin-password">Password</label>
+                        <input type="password" id="signin-password" placeholder="Your password" required>
+                    </div>
+                    
+                    <div class="form-group checkbox">
+                        <input type="checkbox" id="remember">
+                        <label for="remember">Remember me</label>
+                    </div>
+                    
+                    <button type="button" class="btn btn-primary btn-full" onclick="handleSignin()">Sign In</button>
+                </form>
+                
+                <p class="form-footer">Don't have an account? <a href="#" onclick="toggleForms()">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="javascript/auth.js">
+           </script>
+</body>
+</html>

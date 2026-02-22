@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Now - dmless</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">dmless</div>
+        </div>
+    </nav>
+
+    <div class="apply-container">
+        <!-- Job Details Section-->
+        <section id="jobDetailsSection" class="apply-section visible">
+            <div class="apply-box">
+                <h1 id="jobRole">Loading...</h1>
+                <div class="job-meta">
+                    <span id="company" class="company-name">Company Name</span>
+                </div>
+
+                <div class="job-description-section">
+                    <h2>Job Description</h2>
+                    <p id="jobDesc"></p>
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="startApplication()">Start Application</button>
+            </div>
+        </section>
+ 
+        <!-- Candidate Info Section -->
+        <section id="candidateInfoSection" class="apply-section">
+            <div class="apply-box">
+                <h2>Tell us about yourself</h2>
+                <form id="candidateForm">
+                    <div class="form-group">
+                        <label for="candidateName">Full Name *</label>
+                        <input type="text" id="candidateName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidateEmail">Email Address *</label>
+                        <input type="email" id="candidateEmail" placeholder="name@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidatePhone">Phone Number *</label>
+                        <input type="tel" id="candidatePhone" placeholder="+91 9876543210" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="candidateExperience">Years of Experience *</label>
+                        <input type="number" id="candidateExperience" placeholder="e.g., 5" min="0" required>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-full" onclick="proceedToMCQ()">Proceed to Assessment</button>
+                    <button type="button" class="btn btn-link" onclick="backToJobDetails()">← Back</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- MCQ Section -->
+        <section id="mcqSection" class="apply-section">
+            <div class="apply-box">
+                <div class="mcq-header">
+                    <h2 id="mcqTitle">Assessment Questions</h2>
+                    <div class="mcq-progress">
+                        <span id="currentQuestion">1</span> / <span id="totalQuestions">5</span>
+                    </div>
+                </div>
+
+                <div id="mcqContainer"></div>
+
+                <div class="mcq-navigation">
+                    <button type="button" class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn" style="display:none;">← Previous</button>
+                    <button type="button" class="btn btn-primary" onclick="nextQuestion()" id="nextBtn">Next →</button>
+                    <button type="button" class="btn btn-success" onclick="submitAssessment()" id="submitBtn" style="display:none;">Submit Assessment</button>
+                </div>
+
+                <button type="button" class="btn btn-link" onclick="backToCandidateInfo()">← Back</button>
+            </div>
+        </section>
+
+        <!-- Result Section -->
+        <section id="resultSection" class="apply-section">
+            <div class="apply-box">
+                <div id="resultContent"></div>
+            </div>
+        </section>
+    </div>
+   
+    <script src="javascript/apply.js">
+   
+    </script>
+</body>
+</html>

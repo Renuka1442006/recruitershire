@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Resume - dmless</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">dmless</div>
+        </div>
+    </nav>
+
+    <div class="apply-container">
+        <section class="apply-section visible">
+            <div class="apply-box">
+                <h2>Upload Your Resume</h2>
+                <p class="form-subtitle">Complete your application by uploading your resume</p>
+
+                <div class="resume-upload-area" id="uploadArea">
+                    <div class="upload-icon">📄</div>
+                    <h3>Drag and drop your resume here</h3>
+                    <p>or click to select a file</p>
+                    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" style="display:none;">
+                </div>
+
+                <div id="fileInfo" style="display:none;" class="file-info">
+                    <div class="file-details">
+                        <span id="fileName" class="file-name">resume.pdf</span>
+                        <button type="button" class="btn-remove" onclick="removeFile()">✕ Remove</button>
+                    </div>
+                </div>
+
+                <form id="resumeForm">
+                    <div class="form-group">
+                        <label for="linkedinProfile">LinkedIn Profile (Optional)</label>
+                        <input type="url" id="linkedinProfile" placeholder="https://linkedin.com/in/your-profile">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="portfolioLink">Portfolio Link (Optional)</label>
+                        <input type="url" id="portfolioLink" placeholder="https://yourportfolio.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalNotes">Additional Notes (Optional)</label>
+                        <textarea id="additionalNotes" placeholder="Tell us more about yourself..." rows="4"></textarea>
+                    </div>
+
+                    <button type="button" class="btn btn-primary btn-full" onclick="submitResume()">Complete Application</button>
+                    <button type="button" class="btn btn-link" onclick="skipResume()">Skip for now</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script src="javascript/resume-upload.js">
+    </script>
+</body>
+</html>

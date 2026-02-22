@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Role - dmless</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/role-selection.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">dmless</div>
+            <div class="nav-links">
+                <a href="index.html">Back to Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="role-selection-container">
+        <div class="role-selection-box">
+            <h1>Welcome to dmless</h1>
+            <p class="subtitle">Choose your role to get started</p>
+
+            <div class="role-cards">
+                <div class="role-card" onclick="navigateTo('candidate-auth.html')">
+                    <div class="role-icon">👤</div>
+                    <h2>I'm a Candidate</h2>
+                    <p>Apply for jobs that match your skills</p>
+                    <ul class="role-benefits">
+                        <li>✓ Take screening MCQs</li>
+                        <li>✓ Upload your resume</li>
+                        <li>✓ Track applications</li>
+                    </ul>
+                    <button class="btn btn-primary btn-full">Continue as Candidate</button>
+                </div>
+
+                <div class="role-card" onclick="navigateTo('recruiter-auth.html')">
+                    <div class="role-icon">💼</div>
+                    <h2>I'm a Recruiter</h2>
+                    <p>Create hiring links and find top talent</p>
+                    <ul class="role-benefits">
+                        <li>✓ Create hiring links</li>
+                        <li>✓ Set screening MCQs</li>
+                        <li>✓ View analytics</li>
+                    </ul>
+                    <button class="btn btn-primary btn-full">Continue as Recruiter</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="javascript/role-sel.js">
+    </script>
+    
+</body>
+</html>

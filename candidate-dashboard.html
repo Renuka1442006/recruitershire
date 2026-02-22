@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Dashboard - dmless</title>
+    <link rel="stylesheet" href="styles.css">
+   <link rel="stylesheet" href="css/candidate-dashboard.css">
+
+    <script src="api.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-navbar">
+        <div class="container">
+            <div class="logo">dmless</div>
+            <div class="nav-links">
+                <span class="recruiter-name" id="candidateName"></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" onclick="showSection('applications')">
+                    <span class="icon">📋</span> My Applications
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('available-jobs')">
+                    <span class="icon">🔗</span> Available Jobs
+                </a>
+                    <a href="apply.html" class="menu-item">
+                        <span class="icon">🧾</span> Hiring
+                    </a>
+                    <a href="resume-upload.html" class="menu-item">
+                        <span class="icon">📄</span> Upload Resume
+                    </a>
+                <a href="#" class="menu-item" onclick="showSection('profile')">
+                    <span class="icon">👤</span> My Profile
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Applications Section -->
+            <section id="applications" class="content-section visible">
+                <h2>My Applications</h2>
+                <div id="applicationsList" class="applications-list">
+                    <p class="empty-state">No applications yet. <a href="#" onclick="showSection('available-jobs')">Browse available jobs</a></p>
+                </div>
+            </section>
+
+            <!-- Available Jobs Section -->
+            <section id="available-jobs" class="content-section">
+                <h2>Available Jobs</h2>
+                <div id="jobsList" class="jobs-list">
+                    <p class="empty-state">Loading available jobs...</p>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section id="profile" class="content-section">
+                <h2>My Profile</h2>
+                <div class="profile-container">
+                    <div class="profile-info">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="profileName" placeholder="Your name" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="profileEmail" placeholder="Your email" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="profilePhone" placeholder="Your phone" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Years of Experience</label>
+                            <input type="number" id="profileExperience" placeholder="Years" readonly>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+   
+    <script src="javascript/candidate-dashboard.js"> 
+    </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidates - dmless</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-navbar">
+        <div class="container">
+            <div class="logo">dmless</div>
+            <div class="nav-links">
+                <a href="dashboard.html" class="btn-secondary">← Back to Dashboard</a>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="candidates-container">
+        <div class="candidates-header">
+            <h1 id="pageTitle">Candidates</h1>
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCandidates('all')">All</button>
+                <button class="filter-btn" onclick="filterCandidates('shortlisted')">Shortlisted ✓</button>
+                <button class="filter-btn" onclick="filterCandidates('knockout')">Knocked Out ❌</button>
+            </div>
+        </div>
+
+        <div id="candidatesList" class="candidates-list"></div>
+    </div>
+
+    <!-- Candidate Modal -->
+    <div id="candidateModal" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeCandidateModal()">&times;</span>
+            
+            <div class="candidate-modal-grid">
+                <!-- Candidate Info -->
+                <div class="candidate-info-section">
+                    <h2 id="modalCandidateName"></h2>
+                    <div class="candidate-details">
+                        <div class="detail-row">
+                            <label>Email:</label>
+                            <span id="modalCandidateEmail"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>Phone:</label>
+                            <span id="modalCandidatePhone"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>Experience:</label>
+                            <span id="modalCandidateExp"></span> years
+                        </div>
+                        <div class="detail-row">
+                            <label>Applied:</label>
+                            <span id="modalCandidateDate"></span>
+                        </div>
+                        <div class="detail-row">
+                            <label>Status:</label>
+                            <span id="modalCandidateStatus" class="status-badge"></span>
+                        </div>
+                    </div>
+
+                    <!-- Resume Section -->
+                    <div class="resume-section" id="resumeSection" style="display:none;">
+                        <h3>Resume</h3>
+                        <div class="resume-preview">
+                            <p id="resumeFileName"></p>
+                            <button class="btn btn-secondary" id="downloadBtn" onclick="downloadResume()">Download Resume</button>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info Section -->
+                    <div class="additional-info" id="additionalSection" style="display:none;">
+                        <h3>Additional Information</h3>
+                        <div id="additionalContent"></div>
+                    </div>
+
+                    <!-- Assessment Score -->
+                    <div class="assessment-section" id="assessmentSection">
+                        <h3>Assessment Score</h3>
+                        <div class="score-display">
+                            <div class="score-circle" id="scoreCircle"></div>
+                            <div class="score-details">
+                                <p id="scoreText"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A Section -->
+                <div class="qa-section" id="qaSection">
+                    <h3>Assessment Answers</h3>
+                    <div id="answersContent"></div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeCandidateModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="javascript/candidate.js">
+       
+    </script>
+</body>
+</html>

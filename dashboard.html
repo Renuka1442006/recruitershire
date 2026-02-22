@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recruiter Dashboard - dmless</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="api.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar dashboard-navbar">
+        <div class="container">
+            <div class="logo">dmless</div>
+            <div class="nav-links">
+                <span class="recruiter-name" id="recruiterName"></span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" onclick="showSection('overview')">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('hiring-links')">
+                    <span class="icon">🔗</span> Hiring Links
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('create-link')">
+                    <span class="icon">➕</span> Create New Link
+                </a>
+                <a href="#" class="menu-item" onclick="showSection('analytics')">
+                    <span class="icon">📈</span> Analytics
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section visible">
+                <h2>Dashboard Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #4CAF50;">👥</div>
+                        <div class="stat-info">
+                            <h3 id="totalCandidates">0</h3>
+                            <p>Total Candidates Applied</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #f44336;">❌</div>
+                        <div class="stat-info">
+                            <h3 id="knockoutCount">0</h3>
+                            <p>Candidates Knocked Out</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #2196F3;">✓</div>
+                        <div class="stat-info">
+                            <h3 id="shortlistedCount">0</h3>
+                            <p>Candidates Shortlisted</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background-color: #FF9800;">🔗</div>
+                        <div class="stat-info">
+                            <h3 id="activeLinks">0</h3>
+                            <p>Active Hiring Links</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3>Recent Applications</h3>
+                    <div id="recentActivityList" class="activity-list">
+                        <p class="empty-state">No applications yet. Create a hiring link to get started!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Hiring Links Section -->
+            <section id="hiring-links" class="content-section">
+                <h2>All Hiring Links</h2>
+                <div id="hiringLinksList" class="hiring-links-list">
+                    <p class="empty-state">No hiring links created yet. <a href="#" onclick="showSection('create-link')">Create one now</a></p>
+                </div>
+            </section>
+
+            <!-- Create Hiring Link Section -->
+            <section id="create-link" class="content-section">
+                <h2>Create New Hiring Link</h2>
+                <div class="form-container">
+                    <form id="createLinkForm">
+                        <div class="form-group">
+                            <label for="jobRole">Job Role *</label>
+                            <input type="text" id="jobRole" placeholder="e.g., Senior Developer, Product Manager" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobDescription">Job Description *</label>
+                            <textarea id="jobDescription" placeholder="Describe the role, responsibilities, and requirements..." required rows="5"></textarea>
+                        </div>
+
+                        <div class="mcq-section">
+                            <h3>Screening MCQs (Add 5 Questions)</h3>
+                            <p class="form-hint">Candidates will be knocked out on wrong answers</p>
+
+                            <div id="mcqContainer">
+                                <div class="mcq-card">
+                                    <h4>Question 1</h4>
+                                    <div class="form-group">
+                                        <label for="question1">Question Text *</label>
+                                        <input type="text" class="question-text" placeholder="Enter question" required>
+                                    </div>
+
+                                    <div class="options-container">
+                                        <div class="form-group">
+                                            <label>
+                                                <input type="radio" name="correctAnswer1" value="A" required>
+                                                Option A
+                                            </label>
+                                            <input type="text" class="option-text" placeholder="Option A" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>
+                                                <input type="radio" name="correctAnswer1" value="B">
+                                                Option B
+                                            </label>
+                                            <input type="text" class="option-text" placeholder="Option B" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>
+                                                <input type="radio" name="correctAnswer1" value="C">
+                                                Option C
+                                            </label>
+                                            <input type="text" class="option-text" placeholder="Option C" required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>
+                                                <input type="radio" name="correctAnswer1" value="D">
+                                                Option D
+                                            </label>
+                                            <input type="text" class="option-text" placeholder="Option D" required>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-secondary" id="addMcqBtn" style="margin-top: 20px;">Add More Questions</button>
+                        </div>
+
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="allowResume" checked>
+                            <label for="allowResume">Allow shortlisted candidates to upload resumes</label>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-full" onclick="createHiringLink()">Create Hiring Link</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="content-section">
+                <h2>Analytics & Reports</h2>
+                <div class="analytics-container">
+                    <div class="analytics-summary">
+                        <h3>Summary</h3>
+                        <div class="summary-stats">
+                            <div class="summary-stat">
+                                <label>Total Applications</label>
+                                <span id="analyticsTotalApps">0</span>
+                            </div>
+                            <div class="summary-stat">
+                                <label>Knockout Rate</label>
+                                <span id="analyticsKnockoutRate">0%</span>
+                            </div>
+                            <div class="summary-stat">
+                                <label>Shortlist Rate</label>
+                                <span id="analyticsShortlistRate">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detailed-candidates">
+                        <h3>Candidate Breakdown by Link</h3>
+                        <div id="analyticsDetails" class="analytics-table">
+                            <p class="empty-state">No data available yet</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Viewing Link Details -->
+    <div id="linkModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLinkModal()">&times;</span>
+            <h2 id="modalLinkTitle"></h2>
+            <div class="link-details">
+                <div class="detail-row">
+                    <label>Hiring Link:</label>
+                    <div class="copy-section">
+                        <input type="text" id="hiringLinkURL" readonly>
+                        <button class="btn btn-secondary" onclick="copyLink()">Copy Link</button>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <label>Job Description:</label>
+                    <p id="modalJobDesc"></p>
+                </div>
+                <div class="detail-row">
+                    <label>Status:</label>
+                    <span id="modalLinkStatus" class="status-badge"></span>
+                </div>
+                <div class="detail-row">
+                    <label>Candidates Applied:</label>
+                    <span id="modalCandidatesApplied">0</span>
+                </div>
+            </div>
+            <button class="btn btn-secondary btn-full" onclick="closeLinkModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="javascript/dashboard.js">
+       
+    </script>
+</body>
+</html>
